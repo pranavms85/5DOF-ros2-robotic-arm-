@@ -1,0 +1,87 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <xacro:macro name="robotic_arm_ros2_control" params="name initial_positions_file use_real_hw:=false debug_mode:=false">
+        <xacro:property name="initial_positions" value="${xacro.load_yaml(initial_positions_file)['initial_positions']}"/>
+
+        <ros2_control name="${name}" type="system">
+            <hardware>
+                <xacro:if value="${use_real_hw}">
+                    <plugin>arm_hardware_interface/ArmHardwareInterface</plugin>
+                    <param name="i2c_bus">/dev/i2c-1</param>
+                    <param name="i2c_address">0x40</param>
+                    <param name="debug_mode">${debug_mode}</param>
+                </xacro:if>
+                <xacro:unless value="${use_real_hw}">
+                    <!-- Set up controllers for simulation. This won't work on real hardware -->
+                    <plugin>mock_components/GenericSystem</plugin>
+                </xacro:unless>
+            </hardware>
+            <joint name="base">
+                <command_interface name="position"/>
+                <state_interface name="position">
+                  <param name="initial_value">${initial_positions['base']}</param>
+                </state_interface>
+                <xacro:if value="${use_real_hw}">
+                    <param name="pca_channel">0</param>
+                    <param name="pulse_min_us">500</param>
+                    <param name="pulse_max_us">2500</param>
+                    <param name="angle_min_rad">-1.5708</param>
+                    <param name="angle_max_rad">1.5708</param>
+                </xacro:if>
+            </joint>
+            <joint name="shoulder">
+                <command_interface name="position"/>
+                <state_interface name="position">
+                  <param name="initial_value">${initial_positions['shoulder']}</param>
+                </state_interface>
+                <xacro:if value="${use_real_hw}">
+                    <param name="pca_channel">1</param>
+                    <param name="pulse_min_us">2500</param>
+                    <param name="pulse_max_us">500</param>
+                    <param name="angle_min_rad">-1.57</param>
+                    <param name="angle_max_rad">1.57</param>
+                </xacro:if>
+            </joint>
+            <joint name="elbow">
+                <command_interface name="position"/>
+                <state_interface name="position">
+                  <param name="initial_value">${initial_positions['elbow']}</param>
+                </state_interface>
+                <xacro:if value="${use_real_hw}">
+                    <param name="pca_channel">2</param>
+                    <param name="pulse_min_us">500</param>
+                    <param name="pulse_max_us">2500</param>
+                    <param name="angle_min_rad">-1.57</param>
+                    <param name="angle_max_rad">1.57</param>
+                </xacro:if>
+            </joint>
+            <joint name="wrist">
+                <command_interface name="position"/>
+                <state_interface name="position">
+                  <param name="initial_value">${initial_positions['wrist']}</param>
+                </state_interface>
+                <xacro:if value="${use_real_hw}">
+                    <param name="pca_channel">3</param>
+                    <param name="pulse_min_us">2500</param>
+                    <param name="pulse_max_us">500</param>
+                    <param name="angle_min_rad">-1.57</param>
+                    <param name="angle_max_rad">1.57</param>
+                </xacro:if>
+            </joint>
+            <joint name="gripper">
+                <command_interface name="position"/>
+                <state_interface name="position">
+                  <param name="initial_value">${initial_positions['gripper']}</param>
+                </state_interface>
+                <xacro:if value="${use_real_hw}">
+                    <param name="pca_channel">4</param>
+                    <param name="pulse_min_us">500</param>
+                    <param name="pulse_max_us">2500</param>
+                    <param name="angle_min_rad">-1.5708</param>
+                    <param name="angle_max_rad">1.23</param>
+                </xacro:if>
+            </joint>
+
+        </ros2_control>
+    </xacro:macro>
+</robot>

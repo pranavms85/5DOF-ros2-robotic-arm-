@@ -1,0 +1,3 @@
+sudo raspi-config   # Interface Options → I2C → enable, if not already
+sudo usermod -aG i2c $USER 
+i2cdetect -y 1

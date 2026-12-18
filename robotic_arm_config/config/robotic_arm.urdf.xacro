@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="robotic_arm">
+<xacro:arg name="use_real_hw" default="false"/>
+<xacro:arg name="debug_mode" default="false"/>
+<xacro:arg name="initial_positions_file" default="initial_positions.yaml"/>
+
+<!-- Import robotic_arm urdf file -->
+<xacro:include filename="$(find robotic_arm)/urdf/robotic_arm.urdf.xacro" />
+
+<!-- Import control_xacro -->
+<xacro:include filename="robotic_arm.ros2_control.xacro" />
+
+
+<xacro:robotic_arm_ros2_control
+    name="RoboticArmSystem"
+    initial_positions_file="$(arg initial_positions_file)"
+    use_real_hw="$(arg use_real_hw)"
+    debug_mode="$(arg debug_mode)"/>
+
+</robot>

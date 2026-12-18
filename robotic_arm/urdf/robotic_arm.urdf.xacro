@@ -1,0 +1,253 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="robotic_arm">
+
+  <material name="orange">
+    <color rgba="0.90 0.50 0.05 1.0"/>
+  </material>
+  <material name="dark_grey">
+    <color rgba="0.15 0.15 0.15 1.0"/>
+  </material>
+  <material name="black">
+    <color rgba="0.05 0.05 0.05 1.0"/>
+  </material>
+  <material name="silver">
+    <color rgba="0.75 0.75 0.78 1.0"/>
+  </material>
+
+
+
+<link name="base">
+    <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+            <mesh filename="package://robotic_arm/meshes/base.stl" />
+        </geometry>
+        <material name="dark_grey">
+            <color rgba="1 1 1 1" />
+        </material>
+    </visual>
+    <collision>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+            <mesh filename="package://robotic_arm/meshes/base.stl" />
+        </geometry>
+    </collision>
+    <inertial>
+        <mass value="1.0" />
+        <origin xyz="0 0 0" />
+        <inertia ixx="1.0" ixy="0.0" ixz="0.0" iyy="1.0" iyz="0.0" izz="1.0" />
+    </inertial>
+</link>
+<link name="shoulder">
+    <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+            <mesh filename="package://robotic_arm/meshes/shoulder.stl" />
+        </geometry>
+        <material name="dark_grey">
+            <color rgba="1 1 1 1" />
+        </material>
+    </visual>
+    <collision>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+            <mesh filename="package://robotic_arm/meshes/shoulder.stl" />
+        </geometry>
+    </collision>
+    <inertial>
+        <mass value="1.0" />
+        <origin xyz="0 0 0.07" />
+        <inertia ixx="1.0" ixy="0.0" ixz="0.0" iyy="1.0" iyz="0.0" izz="1.0" />
+    </inertial>
+</link>
+
+<joint name="base" type="revolute">
+    <parent link="base" />
+    <child link="shoulder" />
+    <origin xyz="0 0 0.055" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5708" upper="1.5708" effort="20" velocity="2" />
+</joint>
+
+<link name="biceps">
+    <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+            <mesh filename="package://robotic_arm/meshes/biceps.stl" />
+        </geometry>
+        <material name="dark_grey">
+            <color rgba="1 1 1 1" />
+        </material>
+    </visual>
+    <collision>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+            <mesh filename="package://robotic_arm/meshes/biceps.stl" />
+        </geometry>
+    </collision>
+    <inertial>
+        <mass value="1.0" />
+        <origin xyz="0 0 0" />
+        <inertia ixx="1.0" ixy="0.0" ixz="0.0" iyy="1.0" iyz="0.0" izz="1.0" />
+    </inertial>
+</link>
+
+<joint name="shoulder" type="revolute">
+    <parent link="shoulder" />
+    <child link="biceps" />
+    <origin xyz="0.015 -0.0005 0.07" rpy="0 0 0" />
+    <axis xyz="-0 1 0" />
+    <limit lower="-1.5708" upper="1.5708" effort="20" velocity="2" />
+</joint>
+
+<link name="forearm">
+    <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+            <mesh filename="package://robotic_arm/meshes/forearm.stl" />
+        </geometry>
+        <material name="dark_grey">
+            <color rgba="1 1 1 1" />
+        </material>
+    </visual>
+    <collision>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+            <mesh filename="package://robotic_arm/meshes/forearm.stl" />
+        </geometry>
+    </collision>
+    <inertial>
+        <mass value="1.0" />
+        <origin xyz="0 0 0" />
+        <inertia ixx="1.0" ixy="0.0" ixz="0.0" iyy="1.0" iyz="0.0" izz="1.0" />
+    </inertial>
+</link>
+
+<joint name="elbow" type="revolute">
+    <parent link="biceps" />
+    <child link="forearm" />
+    <origin xyz="-0.01 0.0005 0.117" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1.5708" upper="1.5708" effort="20" velocity="2" />
+</joint>
+
+
+<link name="palm">
+    <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+            <mesh filename="package://robotic_arm/meshes/palm.stl" />
+        </geometry>
+        <material name="dark_grey">
+            <color rgba="1 1 1 1" />
+        </material>
+    </visual>
+    <collision>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+            <mesh filename="package://robotic_arm/meshes/palm.stl" />
+        </geometry>
+    </collision>
+    <inertial>
+        <mass value="1.0" />
+        <origin xyz="0 0 0" />
+        <inertia ixx="1.0" ixy="0.0" ixz="0.0" iyy="1.0" iyz="0.0" izz="1.0" />
+    </inertial>
+</link>
+
+<joint name="wrist" type="revolute">
+    <parent link="forearm" />
+    <child link="palm" />
+    <origin xyz="0 -0.0082 0.1188" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1.5708" upper="1.5708" effort="20" velocity="2" />
+</joint>
+
+
+<link name="hand"/>
+
+<joint name="hand" type="fixed">
+    <parent link="palm"/>
+    <child link="hand"/>
+    <origin xyz="0 0.012 0.05" rpy="0 0 0"/>
+</joint>
+
+
+
+
+<link name="gripperR">
+    <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+            <mesh filename="package://robotic_arm/meshes/gripperR.stl" />
+        </geometry>
+        <material name="dark_grey">
+            <color rgba="1 1 1 1" />
+        </material>
+    </visual>
+    <collision>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+            <mesh filename="package://robotic_arm/meshes/gripperR.stl" />
+        </geometry>
+    </collision>
+    <inertial>
+        <mass value="1.0" />
+        <origin xyz="0 0 0" />
+        <inertia ixx="1.0" ixy="0.0" ixz="0.0" iyy="1.0" iyz="0.0" izz="1.0" />
+    </inertial>
+</link>
+
+
+<joint name="gripper" type="revolute">
+    <parent link="hand" />
+    <child link="gripperR" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.5708" upper="1.23" effort="20" velocity="2" />
+</joint>
+
+
+<link name="gripperL">
+    <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+            <mesh filename="package://robotic_arm/meshes/gripperL.stl" />
+        </geometry>
+        <material name="dark_grey">
+            <color rgba="1 1 1 1" />
+        </material>
+    </visual>
+    <collision>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+            <mesh filename="package://robotic_arm/meshes/gripperL.stl" />
+        </geometry>
+    </collision>
+    <inertial>
+        <mass value="1.0" />
+        <origin xyz="0 0 0" />
+        <inertia ixx="1.0" ixy="0.0" ixz="0.0" iyy="1.0" iyz="0.0" izz="1.0" />
+    </inertial>
+</link>
+
+
+  <joint name="gripperL" type="revolute">
+    <parent link="hand"/>
+    <child  link="gripperL"/>
+    <origin xyz="-0.01 0 0" rpy="0 0 0"/>
+    <axis   xyz="1 0 0"/>
+    <limit  lower="-1.5708" upper="1.23" effort="5.0" velocity="2.0"/>
+    
+    <!-- mimic: right_finger_joint = -1 × gripper_open -->
+    <mimic joint="gripper" multiplier="-1" offset="0"/>
+  </joint>
+
+
+
+
+
+
+
+
+</robot>
